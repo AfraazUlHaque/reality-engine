@@ -73,6 +73,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     app = FastAPI(title="Reality Engine", version=__version__, lifespan=lifespan)
     jobs = JobQueue(store, headline, keep=demo.MAX_KEPT_JOBS if settings.public_demo else None)
+    manager.busy = lambda: any(job.status == "running" for job in list(jobs.jobs.values()))
     app.state.engine = AppState(settings, store, manager, jobs)
 
     # A local tool: refuse other host names (DNS rebinding) and cross-site writes.

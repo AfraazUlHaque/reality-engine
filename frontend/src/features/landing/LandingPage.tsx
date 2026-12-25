@@ -151,7 +151,7 @@ export default function LandingPage() {
               </Link>
             </div>
             <p className="mt-6 text-[12.5px] text-ink-3">
-              Runs on your own computer, on the processor alone. No account and no paid service.
+              Needs only a processor, no graphics card. No account and no paid service.
             </p>
           </div>
 

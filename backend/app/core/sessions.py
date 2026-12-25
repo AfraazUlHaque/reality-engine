@@ -10,6 +10,7 @@ import logging
 import threading
 import time
 import uuid
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -24,6 +25,8 @@ World = Universe | GrayScott
 
 # Universes nobody is looking at keep living, slowly, and leave the processor to other work.
 UNWATCHED_SPEED = 2.0
+# A public server has a fraction of a processor: a running job gets most of it.
+SHARED_BUSY_SPEED = 0.5
 
 
 @dataclass
@@ -81,6 +84,7 @@ class SessionManager:
         self.max_sessions = max_sessions
         self.shared = shared  # a public server: nobody may hold a universe slot for ever
         self.max_step = max_step
+        self.busy: Callable[[], bool] = lambda: False  # whether a job is computing right now
         self.sessions: dict[str, Session] = {}
         self._lock = threading.RLock()
         self._stop = threading.Event()
@@ -226,6 +230,10 @@ class SessionManager:
                 lead = unit[0]
                 if now < lead.next_due:
                     continue
+                watched = any(m.watchers or time.monotonic() - m.observed_at < 10 for m in unit)
+                if self.shared and not watched:
+                    lead.next_due = now + 0.5  # spend nothing on a world nobody is looking at
+                    continue
                 started = time.perf_counter()
                 try:
                     for member in unit:
@@ -236,8 +244,9 @@ class SessionManager:
                         member.playing = False
                     continue
                 worked = True
-                watched = any(m.watchers or time.monotonic() - m.observed_at < 10 for m in unit)
                 speed = lead.speed if watched else min(lead.speed, UNWATCHED_SPEED)
+                if self.shared and self.busy():
+                    speed = min(speed, SHARED_BUSY_SPEED)
                 previous = lead.next_due
                 lead.next_due = max(previous + 1.0 / speed, started - 0.25)
                 interval = max(1.0 / speed, time.perf_counter() - started)

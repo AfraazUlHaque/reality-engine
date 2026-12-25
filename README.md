@@ -2,6 +2,10 @@
 
 **An artificial universe where intelligence discovers the laws of life.**
 
+**[▶ Open the live demo](https://reality-engine-qxt1.onrender.com)**. It runs on free hosting: it sleeps when unused, so the first
+visit can take about a minute, and it is much slower than on your own computer: an investigation takes several
+minutes.
+
 [![CI](https://github.com/AfraazUlHaque/reality-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/AfraazUlHaque/reality-engine/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Python 3.11](https://img.shields.io/badge/python-3.11-blue.svg)
@@ -243,7 +247,8 @@ investigations run much more slowly than on a laptop.
 - allows one investigation running and one waiting;
 - limits the size of investigations, comparisons and trials;
 - keeps the newest 25 records of each kind;
-- reuses the longest-untouched universe that nobody is watching when all slots are taken.
+- reuses the longest-untouched universe that nobody is watching when all slots are taken;
+- computes only the universes someone is watching, and slows them while an investigation runs.
 
 Records on a free host are lost when it restarts.
 

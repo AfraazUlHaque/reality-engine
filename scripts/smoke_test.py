@@ -66,13 +66,17 @@ def main() -> None:
     expect("start the largest investigation the demo allows", status, 202, body)
     run = json.loads(body)["id"]
     while True:
-        status, body = call(f"/api/scientist/runs/{run}")
-        record = json.loads(body) if status == 200 else {"status": "unreachable"}
+        try:
+            status, body = call(f"/api/scientist/runs/{run}")
+            record = json.loads(body) if status == 200 else {"status": "unreachable"}
+        except OSError as error:  # a small host can stall while the numerical libraries first load
+            print(f"     no answer yet ({error})")
+            record = {"status": "running"}
         if record["status"] not in ("queued", "running"):
             break
-        if time.monotonic() - started > 900:
-            sys.exit("the investigation took longer than 15 minutes")
-        time.sleep(3)
+        if time.monotonic() - started > 1500:
+            sys.exit("the investigation took longer than 25 minutes")
+        time.sleep(5)
     expect(f"investigation finished in {time.monotonic() - started:.0f} s", int(record["status"] == "done"), 1, body)
 
     status, body = call(f"/api/scientist/runs/{run}", method="DELETE")

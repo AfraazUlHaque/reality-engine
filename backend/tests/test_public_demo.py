@@ -1,5 +1,6 @@
 """The limits of a public server, and their absence on a local one."""
 
+import time
 from dataclasses import replace
 
 import pytest
@@ -66,3 +67,20 @@ def test_local_server_keeps_playing_universes():
     manager.create_reaction(size=32).playing = True
     with pytest.raises(ValueError, match="too many universes"):
         manager.create_reaction(size=32)
+
+
+def test_shared_server_computes_only_watched_universes():
+    manager = SessionManager(2, shared=True)
+    session = manager.create_reaction(size=32)
+    session.playing = True
+    manager.start()
+    try:
+        time.sleep(0.4)
+        assert session.world.step_count == 0
+        session.watchers = 1
+        deadline = time.monotonic() + 10
+        while session.world.step_count == 0 and time.monotonic() < deadline:
+            time.sleep(0.05)
+        assert session.world.step_count > 0
+    finally:
+        manager.shutdown()
