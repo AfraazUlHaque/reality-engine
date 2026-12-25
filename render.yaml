@@ -1,0 +1,8 @@
+# Render blueprint: builds the Dockerfile on the free plan and redeploys once the checks on main pass.
+services:
+  - type: web
+    name: reality-engine
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    autoDeployTrigger: checksPass

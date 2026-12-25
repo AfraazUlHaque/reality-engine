@@ -1,0 +1,19 @@
+{
+  "config": {
+    "iterations": 7000,
+    "batch_size": 8,
+    "pool_per_plan": 48,
+    "steps_min": 40,
+    "steps_max": 64,
+    "learning_rate": 0.002,
+    "damage_after": 0.25,
+    "seed": 7,
+    "checkpoint_every": 250
+  },
+  "metrics": {
+    "final_loss": 0.0004779843011056073,
+    "iterations": 7000.0,
+    "seconds": 13601.379023400019
+  },
+  "torch": "2.14.0+cpu"
+}

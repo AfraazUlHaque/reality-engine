@@ -1,0 +1,41 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+.coverage
+htmlcov/
+
+# Node / frontend
+node_modules/
+frontend/dist/
+frontend/coverage/
+frontend/test-results/
+frontend/playwright-report/
+*.tsbuildinfo
+
+# Runtime data and caches
+data/
+.tmp/
+.cache/
+*.log
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+
+# Private notes
+docs/PORTFOLIO.md
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Exported datasets (reproducible from a seed)
+datasets/*/

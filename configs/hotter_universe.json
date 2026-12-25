@@ -1,0 +1,11 @@
+{
+  "name": "A universe with a stronger thermal cost",
+  "problem": "metabolism",
+  "methods": ["hybrid"],
+  "strategies": ["passive", "random", "active"],
+  "rounds": 8,
+  "samples": 24,
+  "noise": 0.02,
+  "seeds": [0, 1, 2],
+  "laws": { "thermal_sensitivity": 2.0 }
+}

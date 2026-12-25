@@ -1,0 +1,10 @@
+{
+  "name": "Four methods on the ecology law",
+  "problem": "resource_field",
+  "methods": ["sindy", "symbolic", "neural", "hybrid"],
+  "strategies": ["random", "active"],
+  "rounds": 10,
+  "samples": 24,
+  "noise": 0.05,
+  "seeds": [0, 1, 2]
+}
